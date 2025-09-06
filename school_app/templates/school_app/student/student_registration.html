@@ -111,7 +111,7 @@
     {% include 'school_app/common/header.html' %}
 
     <!-- Title -->
-    <div class="form-title">Student Registration <i class="fa-solid fa-thumbs-up"></i></div>
+    <div class="form-title">Delegate Registration <i class="fa-solid fa-thumbs-up"></i></div>
 
     <!-- Registration Form -->
     <div class="admin_form">
@@ -119,7 +119,7 @@
         {% csrf_token %}
 
         <!-- Student Name -->
-        <label class="form-label" for="student_name">Student Name</label>
+        <label class="form-label" for="student_name">Delegate Name</label>
         <div class="input-group mb-3">
           <span class="input-group-text"><i class="fa-solid fa-user" style="color:blue;"></i></span>
           <input type="text" id="student_name" name="student_name" class="form-control" placeholder="Enter your full name" required>

@@ -5,7 +5,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>School Dashboard</title>
+  <title>Administrator Dashboard</title>
   <style>
     body {
       background-image: url("{% static 'school_app/images/WhatsApp Image 2025-09-04 at 11.30.00 PM.jpeg' %}");
@@ -88,7 +88,7 @@
 
   <!-- Banner -->
   <div class="banner">
-    School Dashboard
+    Administrator Dashboard
   </div>
 
   {% if messages %}
@@ -104,7 +104,7 @@
 
   <!-- School Details Card -->
   <div class="card">
-    <h3>School Details</h3>
+    <h3>Administrator Details</h3>
     <h6><b>Name:</b> {{ school.school_name }}</h6>
     <h6><b>Email:</b> {{ school.school_email }}</h6>
     <h6><b>Class:</b> {{ school.school_class }}</h6>

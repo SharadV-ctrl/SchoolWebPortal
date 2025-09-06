@@ -111,7 +111,7 @@
     {% include 'school_app/common/header.html' %}
 
     <!-- Title -->
-    <div class="form-title">School Registration <i class="fa-solid fa-thumbs-up"></i></div>
+    <div class="form-title">Administrator Registration <i class="fa-solid fa-thumbs-up"></i></div>
 
     {% if messages %}
       {% for message in messages %}
@@ -130,10 +130,10 @@
         {% csrf_token %}
 
         <!-- school Name -->
-        <label class="form-label" for="school_name">School Name</label>
+        <label class="form-label" for="school_name">Administrator Name</label>
         <div class="input-group mb-3">
           <span class="input-group-text"><i class="fa-solid fa-user" style="color:blue;"></i></span>
-          <input type="text" id="school_name" name="school_name" class="form-control" placeholder="Enter your School name" required>
+          <input type="text" id="school_name" name="school_name" class="form-control" placeholder="Enter your name" required>
         </div>
 
         <!-- school Class -->
@@ -143,7 +143,7 @@
           <input type="text" id="school_class" name="school_class" class="form-control" placeholder="e.g. 10th" required>
         </div>
         <!-- school designation -->
-        <label class="form-label" for="school_designation">School Designation</label>
+        <label class="form-label" for="school_designation">Administrator Designation</label>
         <div class="input-group mb-3">
           <span class="input-group-text"><i class="fa-solid fa-school" style="color:blue;"></i></span>
           <input type="text" id="school_designation" name="school_designation" class="form-control" placeholder="Enter designation" required>
