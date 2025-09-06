@@ -155,7 +155,20 @@
                   <td><input class="readonly-input" type="text" name="committee_preference_1" value="{{ student.committee_preference_1 }}" readonly></td>
                   <td><input class="readonly-input" type="text" name="committee_preference_2" value="{{ student.committee_preference_2 }}" readonly></td>
                   <td>{% if student.is_head_delegate %}✅{% else %}❌{% endif %}</td>
-                  <td><input class="readonly-input" type="text" name="alloted_committee" value="{{ student.alloted_committee|default:'' }}" readonly></td>
+                  <td><input class="readonly-input" type="text" name="alloted_committee" value="{{ student.alloted_committee|default:'' }}" readonly>
+                    <select name="alloted_committee" class="form-select committee-dropdown" style="display:none;">
+                      <option value="">-- Select Committee --</option>
+                      {% for value, label in committee_choices %}
+                        <option value="{{ value }}"
+                          {% if student.alloted_committee|stringformat:"s" == value|stringformat:"s" %}
+                            selected
+                          {% endif %}
+                        >
+                          {{ label }}
+                        </option>
+                      {% endfor %}
+                    </select>
+                  </td>
                   <td><input class="readonly-input" type="text" name="alloted_portfolio" value="{{ student.alloted_portfolio|default:'' }}" readonly></td>
                   <td>
                     <button type="button" class="btn btn-sm btn-edit btn-action edit-btn" onclick="enableEdit('{{ student.student_email }}')">✏ Edit</button>
@@ -191,6 +204,13 @@
       const row = document.getElementById("row-" + email);
       const inputs = row.querySelectorAll("input.readonly-input");
       inputs.forEach(input => input.removeAttribute("readonly"));
+
+      const committeeInput = row.querySelector("input[name='alloted_committee']");
+    const committeeDropdown = row.querySelector("select[name='alloted_committee']");
+    if (committeeInput && committeeDropdown) {
+        committeeInput.style.display = "none";   // hide text input
+        committeeDropdown.style.display = "inline-block"; // show dropdown
+    }
 
       const editBtn = row.querySelector("button.edit-btn");
       const updateBtn = row.querySelector("button.update-btn");

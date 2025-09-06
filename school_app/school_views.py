@@ -124,10 +124,13 @@ def manage_students(request):
 
             student.save()
             return redirect(f"{reverse('manage_students')}?q={query}")
+        
+    committee_choices = Student._meta.get_field("committee_preference_1").choices
 
     return render(request, "school_app/school/manage_students.html", {
         "students": students,
         "query": query,
+        "committee_choices": committee_choices,
     })
 
 
