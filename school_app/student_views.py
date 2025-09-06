@@ -2,6 +2,7 @@ from django.shortcuts import render,HttpResponse,redirect
 from .models import Student
 
 from django.contrib import messages
+from django.conf import settings
 
 def register_student(request):
 
@@ -24,6 +25,10 @@ def register_student(request):
         reg_inemail = request.POST["incharge_email"]
         reg_allot_commit= request.POST.get("alloted_committee","")
         reg_allot_port = request.POST.get("alloted_portfolio","")
+        auth_code = request.POST["auth_code"]
+        if auth_code != settings.STUDENT_AUTH_CODE:
+            messages.error(request,"Invalid Authorization Code!")
+            return redirect("register_student")
 
         student_registration_obj = Student(
             student_name = reg_name,
