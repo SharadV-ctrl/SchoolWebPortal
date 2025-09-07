@@ -216,7 +216,7 @@
                   </td>
                   <td><input class="readonly-input" type="text" name="alloted_portfolio" value="{{ student.alloted_portfolio|default:'' }}" readonly></td>
                   <td>
-                    <button type="button" class="btn btn-sm btn-edit btn-action edit-btn" onclick="enableEdit('{{ student.student_email }}')">✏ Edit</button>
+                    <button type="button" class="btn btn-sm btn-primary btn-action edit-btn" onclick="enableEdit('{{ student.student_email }}')">✏ Edit</button>
                     <button type="submit" name="update" value="{{ student.student_email }}" class="btn btn-sm btn-success btn-action update-btn" style="display:none;">💾 Update</button>
                     <button type="submit" name="delete" value="{{ student.student_email }}" class="btn btn-sm btn-danger btn-action" onclick="return confirm('Delete this student?');">🗑 Delete</button>
                   </td>
