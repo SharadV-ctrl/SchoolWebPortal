@@ -87,11 +87,37 @@
       background: transparent;
       width: 100%;
     }
+
+    /* Table Styling */
+    .table {
+      table-layout: auto;
+      white-space: nowrap;
+    }
+
+    .table th, .table td {
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    /* Set min-width for important columns */
+    .col-name { min-width: 180px; }
+    .col-email { min-width: 200px; }
+    .col-password { min-width: 120px; }
+    .col-class { min-width: 80px; }
+    .col-phone { min-width: 150px; }
+    .col-school { min-width: 200px; }
+    .col-exp { min-width: 120px; }
+    .col-pref { min-width: 150px; }
+    .col-head { min-width: 120px; }
+    .col-committee { min-width: 200px; }
+    .col-portfolio { min-width: 200px; }
+    .col-actions { min-width: 200px; }
   </style>
+    {% include 'school_app/common/common_css.html' %}
 </head>
 <body>
 
-  {% include 'school_app/school/school_header.html' %}
+   {% include 'school_app/school/school_header.html' %}
 
   <!-- Banner -->
   <div class="banner">
@@ -142,19 +168,19 @@
           <table class="table table-hover table-striped align-middle">
             <thead class="table-dark">
               <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Password</th>
-                <th>Class</th>
-                <th>Phone</th>
-                <th>School Name</th>
-                <th>Mun Experience</th>
-                <th>Preference 1</th>
-                <th>Preference 2</th>
-                <th>Head Delegate</th>
-                <th>Alloted Committee</th>
-                <th>Alloted Portfolio</th>
-                <th>Actions</th>
+                <th class="col-name">Name</th>
+                <th class="col-email">Email</th>
+                <th class="col-password">Password</th>
+                <th class="col-class">Class</th>
+                <th class="col-phone">Phone</th>
+                <th class="col-school">School Name</th>
+                <th class="col-exp">Mun Experience</th>
+                <th class="col-pref">Preference 1</th>
+                <th class="col-pref">Preference 2</th>
+                <th class="col-head">Head Delegate</th>
+                <th class="col-committee">Alloted Committee</th>
+                <th class="col-portfolio">Alloted Portfolio</th>
+                <th class="col-actions">Actions</th>
               </tr>
             </thead>
             <tbody>

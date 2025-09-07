@@ -35,13 +35,12 @@
       max-width: 500px;
       margin: 40px auto;
       padding: 30px;
-      backdrop-filter: blur(15px); /* stronger blur */
-      background: rgba(255, 255, 255, 0.15); /* more transparent */
+      backdrop-filter: blur(15px);
+      background: rgba(255, 255, 255, 0.15);
       border-radius: 16px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
       text-align: center;
       color: #222;
-      
     }
 
     .card h6 {
@@ -55,9 +54,40 @@
       color: #0f4f4f;
       font-weight: bold;
     }
+
+    /* Table Styling same as manage_delegates */
+    .delegate-table {
+      width: 95%;
+      margin: 40px auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      overflow-x: auto;   /* ✅ Horizontal Scroll */
+    }
+    .delegate-table table {
+      width: 100%;
+      min-width: 1000px;  /* ✅ Force wide tables */
+      border-collapse: collapse;
+    }
+    .delegate-table th, .delegate-table td {
+      padding: 12px 15px;
+      text-align: left;
+      border: 1px solid #dee2e6;
+      white-space: nowrap;  /* ✅ Prevent breaking */
+    }
+    .delegate-table th {
+      background-color: #071B52;
+      color: white;
+      font-weight: 600;
+    }
+    .delegate-table tr:nth-child(even) {
+      background-color: #f8f9fa;
+    }
+    .delegate-table tr:hover {
+      background-color: #f1f5ff;
+    }
   </style>
   {% include 'school_app/common/common_css.html' %}
-
 </head>
 <body>
 
@@ -130,38 +160,42 @@
 
 </div>
 
-<br>
 {% if student.is_head_delegate %}
-    <h3>All Students from {{ student.student_school_name }}</h3>
-
-    <table border="1" cellpadding="8">
+  <h3 style="text-align:center; margin-top:30px;">All Students from {{ student.student_school_name }}</h3>
+  <div class="delegate-table">
+    <table>
+      <thead>
         <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Class</th>
-            <th>Phone</th>
-            <th>MUN Experience</th>
-            <th>Preference 1</th>
-            <th>Preference 2</th>
-            <th>Head Delegate</th>
-            <th>Alloted Committee</th>
-            <th>Alloted Portfolio</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Class</th>
+          <th>Phone</th>
+          <th>MUN Experience</th>
+          <th>Preference 1</th>
+          <th>Preference 2</th>
+          <th>Head Delegate</th>
+          <th>Alloted Committee</th>
+          <th>Alloted Portfolio</th>
         </tr>
+      </thead>
+      <tbody>
         {% for s in students %}
         <tr>
-            <td>{{ s.student_name }}</td>
-            <td>{{ s.student_email }}</td>
-            <td>{{ s.student_class }}</td>
-            <td>{{ s.student_phone_number }}</td>
-            <td>{{ s.mun_experience }}</td>
-            <td>{{ s.committee_preference_1 }}</td>
-            <td>{{ s.committee_preference_2 }}</td>
-            <td>{% if s.is_head_delegate %}✅{% else %}❌{% endif %}</td>
-            <td>{{ s.alloted_committee }}</td>
-            <td>{{ s.alloted_portfolio }}</td>
+          <td>{{ s.student_name }}</td>
+          <td>{{ s.student_email }}</td>
+          <td>{{ s.student_class }}</td>
+          <td>{{ s.student_phone_number }}</td>
+          <td>{{ s.mun_experience }}</td>
+          <td>{{ s.committee_preference_1 }}</td>
+          <td>{{ s.committee_preference_2 }}</td>
+          <td>{% if s.is_head_delegate %}✅{% else %}❌{% endif %}</td>
+          <td>{{ s.alloted_committee }}</td>
+          <td>{{ s.alloted_portfolio }}</td>
         </tr>
         {% endfor %}
+      </tbody>
     </table>
+  </div>
 {% endif %}
 
 {% include 'school_app/common/footer.html' %}
