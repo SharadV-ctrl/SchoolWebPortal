@@ -33,6 +33,15 @@ class Student(models.Model):
     incharge_email = models.EmailField(max_length=100)
     alloted_committee = models.CharField(max_length=500,blank=True,null=True)
     alloted_portfolio = models.CharField(max_length=500,blank=True,null=True)
+
+    incharge_name_2 = models.CharField(max_length=100, null=True, blank=True)
+    incharge_phone_number_2 = models.CharField(max_length=10, null=True, blank=True)
+    incharge_email_2 = models.EmailField(max_length=100, null=True, blank=True)
+
+    incharge_name_3 = models.CharField(max_length=100, null=True, blank=True)
+    incharge_phone_number_3 = models.CharField(max_length=10, null=True, blank=True)
+    incharge_email_3 = models.EmailField(max_length=100, null=True, blank=True)
+
     def __str__(self):
         return self.student_name
 

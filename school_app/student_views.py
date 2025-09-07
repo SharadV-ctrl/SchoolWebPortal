@@ -23,8 +23,15 @@ def register_student(request):
         reg_inname = request.POST["incharge_name"]
         reg_inphone = request.POST["incharge_phone_number"]
         reg_inemail = request.POST["incharge_email"]
+        reg_inname_2 = request.POST["incharge_name_2"]
+        reg_inphone_2 = request.POST["incharge_phone_number_2"]
+        reg_inemail_2 = request.POST["incharge_email_2"]
+        reg_inname_3 = request.POST["incharge_name_3"]
+        reg_inphone_3 = request.POST["incharge_phone_number_3"]
+        reg_inemail_3 = request.POST["incharge_email_3"]
         reg_allot_commit= request.POST.get("alloted_committee","")
         reg_allot_port = request.POST.get("alloted_portfolio","")
+       
         auth_code = request.POST["auth_code"]
         if auth_code != settings.STUDENT_AUTH_CODE:
             messages.error(request,"Invalid Authorization Code!")
@@ -44,6 +51,12 @@ def register_student(request):
             incharge_name = reg_inname,
             incharge_phone_number = reg_inphone,
             incharge_email = reg_inemail,
+            incharge_name_2 = reg_inname_2,
+            incharge_phone_number_2 = reg_inphone_2,
+            incharge_email_2 = reg_inemail_2,
+            incharge_name_3 = reg_inname_3,
+            incharge_phone_number_3 = reg_inphone_3,
+            incharge_email_3 = reg_inemail_3,
             alloted_committee = reg_allot_commit,
             alloted_portfolio = reg_allot_port
         )

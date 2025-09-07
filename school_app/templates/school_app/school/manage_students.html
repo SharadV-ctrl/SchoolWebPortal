@@ -111,11 +111,29 @@
     {% if students %}
       <!-- Incharge Info -->
       <div class="card-custom">
-        <h3>Incharge Details</h3>
+        <h3>Incharge 1 Details</h3>
         <p><strong>Name:</strong> {{ students.0.incharge_name }}</p>
         <p><strong>Phone:</strong> {{ students.0.incharge_phone_number }}</p>
         <p><strong>Email:</strong> {{ students.0.incharge_email }}</p>
       </div>
+
+      {% if students.0.incharge_name_2 %}
+      <div class="card-custom">
+        <h3>Incharge 2 Details</h3>
+        <p><strong>Name:</strong> {{ students.0.incharge_name_2 }}</p>
+        <p><strong>Phone:</strong> {{ students.0.incharge_phone_number_2 }}</p>
+        <p><strong>Email:</strong> {{ students.0.incharge_email_2 }}</p>
+      </div>
+      {% endif %}
+
+      {% if students.0.incharge_name_3 %}
+      <div class="card-custom">
+        <h3>Incharge 3 Details</h3>
+        <p><strong>Name:</strong> {{ students.0.incharge_name_3 }}</p>
+        <p><strong>Phone:</strong> {{ students.0.incharge_phone_number_3 }}</p>
+        <p><strong>Email:</strong> {{ students.0.incharge_email_3 }}</p>
+      </div>
+      {% endif %}
 
       <!-- Students Table -->
       <div class="card-custom">
@@ -155,7 +173,8 @@
                   <td><input class="readonly-input" type="text" name="committee_preference_1" value="{{ student.committee_preference_1 }}" readonly></td>
                   <td><input class="readonly-input" type="text" name="committee_preference_2" value="{{ student.committee_preference_2 }}" readonly></td>
                   <td>{% if student.is_head_delegate %}✅{% else %}❌{% endif %}</td>
-                  <td><input class="readonly-input" type="text" name="alloted_committee" value="{{ student.alloted_committee|default:'' }}" readonly>
+                  <td>
+                    <input class="readonly-input" type="text" name="alloted_committee" value="{{ student.alloted_committee|default:'' }}" readonly>
                     <select name="alloted_committee" class="form-select committee-dropdown" style="display:none;">
                       <option value="">-- Select Committee --</option>
                       {% for value, label in committee_choices %}
@@ -206,11 +225,11 @@
       inputs.forEach(input => input.removeAttribute("readonly"));
 
       const committeeInput = row.querySelector("input[name='alloted_committee']");
-    const committeeDropdown = row.querySelector("select[name='alloted_committee']");
-    if (committeeInput && committeeDropdown) {
-        committeeInput.style.display = "none";   // hide text input
-        committeeDropdown.style.display = "inline-block"; // show dropdown
-    }
+      const committeeDropdown = row.querySelector("select[name='alloted_committee']");
+      if (committeeInput && committeeDropdown) {
+        committeeInput.style.display = "none";
+        committeeDropdown.style.display = "inline-block";
+      }
 
       const editBtn = row.querySelector("button.edit-btn");
       const updateBtn = row.querySelector("button.update-btn");
