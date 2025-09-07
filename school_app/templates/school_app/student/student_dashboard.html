@@ -130,6 +130,40 @@
 
 </div>
 
+<br>
+{% if student.is_head_delegate %}
+    <h3>All Students from {{ student.student_school_name }}</h3>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Class</th>
+            <th>Phone</th>
+            <th>MUN Experience</th>
+            <th>Preference 1</th>
+            <th>Preference 2</th>
+            <th>Head Delegate</th>
+            <th>Alloted Committee</th>
+            <th>Alloted Portfolio</th>
+        </tr>
+        {% for s in students %}
+        <tr>
+            <td>{{ s.student_name }}</td>
+            <td>{{ s.student_email }}</td>
+            <td>{{ s.student_class }}</td>
+            <td>{{ s.student_phone_number }}</td>
+            <td>{{ s.mun_experience }}</td>
+            <td>{{ s.committee_preference_1 }}</td>
+            <td>{{ s.committee_preference_2 }}</td>
+            <td>{% if s.is_head_delegate %}✅{% else %}❌{% endif %}</td>
+            <td>{{ s.alloted_committee }}</td>
+            <td>{{ s.alloted_portfolio }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endif %}
+
 {% include 'school_app/common/footer.html' %}
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>

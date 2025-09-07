@@ -19,7 +19,7 @@ def register_student(request):
         reg_experience = request.POST["mun_experience"]
         reg_pref_1 = request.POST["committee_preference_1"]
         reg_pref_2 = request.POST["committee_preference_2"]
-        reg_head = request.POST.get("is_head_delegate") == "on"
+        reg_head = request.POST.get("is_head_delegate") == "1"
         reg_inname = request.POST["incharge_name"]
         reg_inphone = request.POST["incharge_phone_number"]
         reg_inemail = request.POST["incharge_email"]
@@ -89,7 +89,17 @@ def dashboard_student(request):
     if request.method=="GET":
         email = request.session["student_key"]
         student_obj = Student.objects.get(student_email=email)
-        student_dict = {"student":student_obj}
+
+        if student_obj.is_head_delegate:
+            students = Student.objects.filter(student_school_name=student_obj.student_school_name)
+            student_dict = {
+                "student" : student_obj,
+                "students" : students,
+            }
+        
+        else:
+            student_dict = {"student":student_obj}
+            
         return render(request,'school_app/student/student_dashboard.html',student_dict)
     
 def edit_profile_student(request):
