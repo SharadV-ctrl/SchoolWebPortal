@@ -27,8 +27,8 @@
         }
 
         .profile-div {
-          width: 90%;
-    max-width: 600px;
+            width: 90%;
+            max-width: 600px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -76,6 +76,18 @@
         .btn-secondary {
             background-color: #ffc107;
             color: black;
+        }
+
+        /* ✅ Responsive form layout */
+        @media (max-width: 768px) {
+            .field-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .field-row label {
+                width: 100%;
+                margin-bottom: 5px;
+            }
         }
     </style>
     {% include 'school_app/common/common_css.html' %}
@@ -140,7 +152,8 @@
                 <label>Committee Preference 2:</label>
                 <input type="text" value="{{ student.committee_preference_2 }}" readonly>
             </div>
-  <div class="field-row">
+
+            <div class="field-row">
                 <label>Alloted Committee:</label>
                 <input type="text" value="{{ student.alloted_committee }}" readonly>
             </div>
@@ -149,6 +162,7 @@
                 <label>Alloted Portfolio:</label>
                 <input type="text" value="{{ student.alloted_portfolio }}" readonly>
             </div>
+
             <!-- Incharge 1 -->
             <div class="field-row">
                 <label>Incharge 1 Name:</label>
@@ -196,8 +210,6 @@
                 <label>Incharge 3 Email:</label>
                 <input type="email" value="{{ student.incharge_email_3 }}" readonly>
             </div>
-
-          
 
             <!-- Buttons -->
             <div class="text-center">
